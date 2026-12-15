@@ -75,8 +75,8 @@ const STORY_TEXT = {
         out.push(v === "yes" ? `When the last parliamentary election came, ${n} went and voted.`
             : v === "no" ? `When the last parliamentary election came, ${n} did not cast a vote.`
             : v === "na" ? `${n} was not asked about voting.` : `${n} did not say whether ${p.s} voted.`);
-        const d = {"Strongly agree": `${p.S} believes deeply that democracy, for all its flaws, is better than any other system.`,
-                   Agree: `${v === "no" ? "Even so, " + p.s : p.S} believes democracy, for all its flaws, is better than other systems.`,
+        const d = {"Strongly agree": `${v === "no" ? "Still, " + p.s : p.S} believes deeply that democracy, for all its flaws, is better than any other system.`,
+                   Agree: `${v === "no" ? "Still, " + p.s : p.S} believes democracy, for all its flaws, is better than other systems.`,
                    Disagree: `${p.S} is not convinced that democracy is better than other systems.`,
                    "Strongly disagree": `${p.S} strongly doubts that democracy is better than other systems.`}[r.democracy_best];
         if (d) out.push(d);
