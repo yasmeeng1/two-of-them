@@ -225,7 +225,7 @@ class StoryMode {
         if (i >= 1 && this.storyState && this.focusState && this.focusState.country !== this.storyState.country)
             this.dispatcher.call("focus", null, {country: this.storyState.country, woman: this.storyState.woman, man: this.storyState.man});
         const title = ch.n ? `Chapter ${ch.n}: ${ch.label}` : ch.label;
-        document.title = `${title} · Two of Them`;
+        document.title = `${title} · Behind the Headlines`;
         this.live.text(title);
         if (!opts.fromHash && i > 0) {
             const h = this.sections[i][0]?.querySelector(".story-card h2, h2");

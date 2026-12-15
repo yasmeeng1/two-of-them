@@ -1,4 +1,4 @@
-# Two of Them: a story in survey answers (English-class version)
+# Behind the Headlines: a story in survey answers
 
 By Yasmeen Galal. A data story built on the Arab Barometer survey, told through two young people:
 

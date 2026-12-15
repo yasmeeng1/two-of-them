@@ -1,5 +1,5 @@
 """
-Data pipeline for "Two of Them", a story from the Arab Barometer survey
+Data pipeline for "Behind the Headlines", a story from the Arab Barometer survey
 By Yasmeen Galal
 
 Turns the raw Arab Barometer Wave IX microdata (fielded Aug 2025 - May 2026; 9 countries: Egypt, Iraq, Jordan,

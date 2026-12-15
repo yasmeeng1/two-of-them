@@ -1,5 +1,5 @@
 """
-Data pipeline for "Two of Them", a story from the Arab Barometer survey
+Data pipeline for "Behind the Headlines", a story from the Arab Barometer survey
 By Yasmeen Galal
 
 Turns the raw Arab Barometer Wave VIII microdata (2023-24, 8 countries) into the small, weighted CSV files
