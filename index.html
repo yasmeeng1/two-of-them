@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two of Them: A Story in Survey Answers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+<!-- until the page is ready, show only the opening's dark background (or a blank page with ?intro=0), so the chapters never flash -->
+<script>(function () {
+  var h = document.documentElement, intro = new URLSearchParams(location.search).get("intro") !== "0";
+  h.classList.add("booting"); if (intro) h.classList.add("boot-intro");
+  setTimeout(function () { h.classList.remove("booting", "boot-intro"); }, 8000);   // never stay hidden if something fails
+})();</script>
+<style>
+  html.booting body > *:not(#intro) { visibility: hidden !important; }
+  html.boot-intro, html.boot-intro body { background: radial-gradient(ellipse at 50% 45%, #3b1820 0%, #1a0b0f 80%) fixed #1a0b0f !important; }
+  html.boot-intro body::after { content: "Loading the story…"; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    font: 500 1rem "Source Serif 4", Georgia, serif; color: #e2b48f; opacity: .8; animation: boot-fade 1.2s ease-in-out infinite alternate; }
+  @keyframes boot-fade { from { opacity: .35; } to { opacity: .9; } }
+  @media (prefers-reduced-motion: reduce) { html.boot-intro body::after { animation: none; } }
+</style>
+</head>
+<body>
+
+<!-- ========== OPENING POPUP: headlines you click through (js/intro.js). Skippable; ?intro=0 skips it. ========== -->
+<div id="intro" class="hl-intro" role="dialog" aria-modal="true" aria-labelledby="hl-title" hidden>
+  <h2 id="hl-title" class="sr-only">Opening: the region, through a feed</h2>
+  <div class="hl-wall" aria-hidden="true"></div>
+  <div class="hl-message">
+    <p class="hl-msg-big"></p>
+    <p class="hl-msg-small"></p>
+    <div class="hl-msg-extra"></div>
+    <button type="button" class="hl-start" hidden>Start the story</button>
+  </div>
+  <p class="hl-live sr-only" aria-live="polite"></p>
+  <button type="button" class="hl-skip">Skip intro</button>
+  <div class="hl-foot" aria-hidden="true">
+    <span class="hl-progress"></span>
+    <span class="hl-hint">Click, or press → or ↓, to continue · Esc to skip</span>
+  </div>
+  <p class="hl-note">Real headlines, 2022–2025, with outlet and date. Photos are freely licensed images of each place, not the articles’ own; credits under “About the data”.</p>
+</div>
+
+<!-- ========== STORY: one page; the map first, then the chapters ========== -->
+<!-- the pair travels through the chapters; click a chapter to jump (js/journey.js) -->
+<nav id="journey" class="journey" aria-label="Chapters"></nav>
+<main id="story">
+
+  <!-- ========== HOME: the map. Press a country for its Wave IX file (js/pixelmap.js, js/countryfile.js) ========== -->
+  <section id="home" class="slide stage stage-atlas slide-home" data-title="The map">
+    <div class="slide-inner home-inner">
+      <header class="home-head">
+        <div>
+          <p class="eyebrow">A story from the Arab Barometer survey</p>
+          <h1 class="home-title">Two of Them</h1>
+          <p class="home-lede">A story in six chapters, told through two young people’s real survey answers: money, work, voice, family,
+            leaving and the future.</p>
+        </div>
+        <div class="home-actions">
+          <button type="button" id="intro-replay" class="cta">▶ Replay the opening</button>
+          <a class="cta make-own" href="your-story.html">✎ Make a story from your own data</a>
+
+        </div>
+      </header>
+      <div id="atlas-layout" class="atlas-layout">
+        <div class="atlas-pane">
+          <button type="button" id="atlas-back" class="atlas-back" hidden>← Back to map</button>
+          <div id="pixel-map" class="atlas-map"></div>
+          <div class="atlas-legend" aria-hidden="true">
+            <span><i class="atlas-key atlas-key-data"></i>Has a country file (Arab Barometer Wave IX, 2025–26)</span>
+            <span><i class="atlas-key atlas-key-nodata"></i>Not included</span>
+            <span id="atlas-pair-key" class="atlas-pair-key"></span>
+          </div>
+          <div id="pixel-buttons" class="atlas-buttons" role="group" aria-label="Open a country file"></div>
+        </div>
+        <section id="country-file" class="country-file" hidden></section>
+      </div>
+      <a href="#cast" class="home-scroll" id="home-scroll"><span>Scroll to begin the story</span><span class="hs-arrow" aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <!-- ========== THE PAIR ========== -->
+  <section id="cast" class="slide stage stage-cast" data-title="Meet two of them">
+    <div class="slide-inner wrap">
+      <p class="stage-label">The pair</p>
+      <h2>Meet two of them</h2>
+      <p class="lede-sm cs-lede">Each country has one young woman and one young man, aged 18–29. They are <strong>real Wave VIII respondents</strong>,
+        drawn at random with the survey weights. Their <strong>names are invented</strong> and their <strong>portraits are illustration</strong>
+        (clothing is our nod to each country’s traditional dress, not theirs). The two we follow are picked at random each time you open the page; you can also pick another country, or draw again.</p>
+      <div class="cs-exhibit">
+        <div class="cs-step">
+          <p class="cs-step-label" id="cs-country-label"><span class="cs-num" aria-hidden="true">1</span> Pick a country</p>
+          <div id="cast-strip" class="cs-strip" aria-labelledby="cs-country-label"></div>
+        </div>
+        <div class="cs-step cs-step-trait">
+          <p class="cs-step-label"><span class="cs-num" aria-hidden="true">2</span> Colour by a trait</p>
+          <div class="cs-traits">
+            <div id="cast-tabs" class="cs-tabs"></div>
+            <label class="cs-color" for="cast-color"><span>More traits</span> <select id="cast-color"></select></label>
+          </div>
+          <p id="cast-legend" class="cs-legend"></p>
+        </div>
+        <div id="cast-pair" class="cs-pairbox"></div>
+        <p id="cast-take" class="cs-take"></p>
+        <p id="cast-source" class="source cs-source"></p>
+        <p id="cast-live" class="sr-only" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="basics" class="slide stage scene-slide" data-title="Chapter 1: The same basics">
+    <div class="slide-inner wrap wrap-wide">
+      <p class="stage-label">Chapter 1 · The souq, 4 pm</p>
+      <h2>The same basics</h2>
+      <p id="basics-text" class="lead-line"></p>
+      <div id="souq-scene" aria-describedby="souq-how"></div>
+      <p id="souq-how" class="note">Each stall has ten young customers (18–29); each one stands for ten people, and the exact share is in the
+         bubble. Change the question with the hanging signs; press <kbd>Enter</kbd> or the button to see who is affected. “Show 50+” brings their
+         parents’ generation in behind them. Click a stall to follow that country.</p>
+      <p class="source">Arab Barometer Wave VIII (2023–24), weighted. Power and water cuts: daily or weekly (Q274A/B), among people who have
+         electricity or running water; “no electricity / no water supply at all” is the share of everyone who answered. Food ran out before there
+         was money for more (Q112_2, often or sometimes); income doesn’t cover expenses (Q1016); corruption in state institutions to a large extent
+         (Q210); climate change a critical threat (Q728_7). Kuwait was not asked about power or water cuts: its stall is shuttered, not empty.
+         Stall goods, the cables and the cat are decoration and carry no numbers.</p>
+    </div>
+  </section>
+
+  <!-- ========== WHAT THEY SEE AT HOME: petal chart (js/petal.js) ========== -->
+  <section id="home-problems" class="slide stage" data-title="What they see at home">
+    <div class="slide-inner wrap">
+      <p class="stage-label">Chapter 1 · The same basics</p>
+      <h2>What they see at home is mostly the economy and corruption</h2>
+      <p id="petal-text" class="lead-line"></p>
+      <figure class="card viz-card">
+        <figcaption class="card-title">The most important challenge facing the country (ages 18–29)</figcaption>
+        <div class="petal-layout">
+            <div id="petal-main" class="chart"></div>
+            <div id="petal-legend" class="petal-legend"></div>
+          </div>
+          <p class="ctrl-status" id="petal-status" aria-live="polite"></p>
+          <div id="petal-multiples" class="petal-multiples"></div>
+        <p class="source">Arab Barometer Wave VIII (2023–24), Q2061A (Kuwait: Q2061A_KUW), ages 18–29. Weighted. Petal area is proportional to the share.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ========== TRUST: coin jars (js/coinjars.js) ========== -->
+  <section id="trust" class="slide stage" data-title="They trust the army">
+    <div class="slide-inner wrap">
+      <p class="stage-label">Chapter 1 · The same basics</p>
+      <h2>They trust the army, not the people who run the economy</h2>
+      <p id="trust-text" class="lead-line"></p>
+      <figure class="card viz-card jar-card">
+          <figcaption class="card-title">If each person had one coin of trust, where would it go?</figcaption>
+          <div class="coin-row"><span class="focus-label">Pick a country</span>
+            <div id="jar-picker" class="coin-picker" role="group" aria-label="Country"></div></div>
+          <div class="jar-layout">
+            <div class="jar-main">
+              <div id="jar-coin" class="purse"></div>
+              <div id="jar-chart" class="chart jar-chart"></div>
+            </div>
+            <div class="jar-side">
+              <div id="jar-result" class="jar-result" aria-live="polite"></div>
+              <p class="shelf-title">Every country: <span class="k-army">army</span> jar vs <span class="k-gov">government</span> jar</p>
+              <div id="jar-shelf" class="jar-shelf"></div>
+            </div>
+          </div>
+          <p class="source">Arab Barometer Wave VIII. Q201A/B, share who trust each institution “a great deal” or “quite a lot”, all ages,
+             rounded to whole coins; Q210 corruption (the crack; the leak speed is illustration). Weighted. Kuwait was not asked the
+             trust questions: its jars are sealed, not empty. Coin designs are illustration.</p>
+        </figure>
+    </div>
+  </section>
+
+  <section id="jobs" class="slide stage " data-title="Chapter 2: Does a job take wasta or a bribe?">
+    <div class="slide-inner wrap">
+      <p class="stage-label">Chapter 2</p>
+      <h2>Does a job take wasta or a bribe?</h2>
+      <div class="chapter">
+        <div class="chapter-text">
+          <p id="wasta-text" class="lead-line"></p>
+          <div id="jobs-pair"></div>
+        </div>
+        <figure class="card viz-card job-card">
+          <figcaption class="sr-only">A job vacancy notice with two separate windows. Wasta: a phone with 100 contacts, one highlighted
+             for each percent of young people who say wasta is needed. Bribe: ten stacks of ten banknotes, one bill of cash for each
+             percent who say a bribe is needed.</figcaption>
+          <div id="job-notice"></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section id="voice" class="slide stage scene-slide" data-title="Chapter 3: No say">
+    <div class="slide-inner wrap wrap-wide">
+      <p class="stage-label">Chapter 3 · The polling station, 5:30 pm</p>
+      <h2>No say</h2>
+      <p id="voice-text" class="lead-line"></p>
+      <div id="polls-scene"></div>
+      <div class="bb-wrap">
+        <div class="bb-head">
+          <h3>The ballot box up close <span lang="ar" dir="rtl" aria-hidden="true" class="bb-ar">صندوق الاقتراع</span></h3>
+          <p class="note">100 slips per age group, one per person. “Open the polls” drops exactly as many slips as the percentage who voted.
+             Add a second country to compare boxes side by side.</p>
+          <div class="bb-controls">
+            <button type="button" id="bb-open" class="sc-action"><span class="sc-action-key" aria-hidden="true">⏎</span> Open the polls</button>
+            <span class="focus-label">Compare with</span><div id="bb-compare" class="chips" role="group" aria-label="Compare with another country"></div>
+          </div>
+        </div>
+        <div id="bb-booths" class="bb-booths"></div>
+        <p id="bb-note" class="note" aria-live="polite"></p>
+      </div>
+      <p class="source">Arab Barometer Wave VIII (2023–24), weighted. Q301A “Did you vote in the last parliamentary elections?”. Q301B “Will you vote in the next parliamentary elections?” was asked only in Iraq and Mauritania. The
+         classroom, the screen and the ink pad are decoration.</p>
+    </div>
+  </section>
+  <section id="square" class="slide stage scene-slide" data-title="Chapter 3: Between elections">
+    <div class="slide-inner wrap wrap-wide">
+      <p class="stage-label">Chapter 3 · The square, 6 pm</p>
+      <h2>What about the days between elections?</h2>
+      <p id="square-text" class="lead-line"></p>
+      <div id="square-scene"></div>
+      <p class="source">Arab Barometer Wave VIII (2023–24), weighted. Q501D volunteers unpaid time in a typical month; Q521_1 freedom to express
+         opinions guaranteed only to a limited extent or not at all; Q516_4 agrees or strongly agrees that democratic systems, whatever their
+         problems, are better than other systems. Wave VIII has no question on club membership, so the square has no noticeboard.</p>
+    </div>
+  </section>
+  <section id="gender" class="slide stage " data-title="Chapter 4: A split generation">
+    <div class="slide-inner wrap">
+      <p class="stage-label">Chapter 4</p>
+      <h2>A split generation</h2>
+      <div class="chapter">
+        <div class="chapter-text">
+          <p id="gender-text" class="lead-line"></p>
+          <div id="gender-pair"></div>
+        </div>
+        <figure class="card viz-card house-card">
+          <figcaption class="card-title" id="gender-title">The House of Authority: who agrees, room by room</figcaption>
+          <div id="house"></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EXIT ========== -->
+  <section id="exit" class="slide stage stage-exit" data-title="Chapter 5: The exit">
+    <div class="slide-inner wrap">
+      <p class="stage-label">Chapter 5</p>
+      <h2 class="message-headline">The exit</h2>
+      <p id="exit-text" class="lead-line exit-line"></p>
+      <div class="board-controls">
+        <div class="ctrl-row"><span class="focus-label">Passengers:</span><div id="board-filter" class="chips" role="group" aria-label="Which young people"></div>
+          <button type="button" id="board-play" class="cta board-cta" aria-pressed="false">▶ Flip women ↔ men</button>
+          <div id="board-sort" class="chips" role="group" aria-label="Sort the board"></div>
+          <button type="button" id="board-sound" class="cta board-cta"></button></div>
+      </div>
+      <div id="departures"></div>
+      <div class="message-grid">
+        <div>
+          <p id="board-readout" class="board-readout" aria-live="polite"></p>
+          <div id="boarding-pass"></div>
+        </div>
+        <details class="board-about">
+          <summary>About this board</summary>
+          <p class="source"><strong>This board uses Arab Barometer Wave IX (2025–26)</strong>, the wave with more data for it: nine countries, every one
+             asked “without papers” (Wave VIII: eight, Kuwait not asked). The pair’s own answers are from Wave VIII, so Egypt and Syria have no pair,
+             and Kuwait, not in Wave IX, has no flight. Ages 18–29, weighted. <strong>Thought of leaving</strong>: Q104. <strong>Without papers</strong>:
+             Q104C, asked only of those who had thought about it. Groups under 50 show “too few”. Remarks are our
+             shorthand; flight numbers, times and gates are decoration.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WOULD THEY LEAVE? builder (js/builder.js, js/pixelart.js) ========== -->
+  <section id="build" class="slide stage" data-title="Would they leave? Build a person">
+    <div class="slide-inner wrap">
+      <p class="stage-label">Chapter 5 · The exit</p>
+      <h2>Would they leave? Build a person</h2>
+      <p class="lead-line">Pick a country, an age and an education, then how they see the economy. Ten people like that stand on a
+         street at home; the ones who have thought about leaving walk to the sign.</p>
+      <figure class="card viz-card">
+          <div id="builder"></div>
+          <p class="source">Arab Barometer Wave VIII (2023–24). Q104 by age (Q1001), education (Q1003) and economy rating (Q101). Weighted. Groups with
+             fewer than 50 respondents show “not enough people”. The pixel-art scene (landmarks, clothing, weather) is illustration.</p>
+        </figure>
+    </div>
+  </section>
+
+
+  <section id="future" class="slide stage " data-title="Chapter 6: Better than their parents?">
+    <div class="slide-inner wrap">
+      <p class="stage-label">Chapter 6</p>
+      <h2>Better than their parents?</h2>
+      <div class="chapter">
+        <div class="chapter-text">
+          <p id="future-text" class="lead-line"></p>
+          <div id="future-ladder"></div>
+          <div id="future-pair"></div>
+        </div>
+        <figure class="card viz-card">
+          <figcaption class="card-title">Ten young people from each country (each one stands for about 10%)</figcaption>
+          <div id="future-toggle" class="chips" role="group" aria-label="Question"></div>
+          <div id="future-chart" class="chart"></div>
+          <div id="future-picto"></div>
+          <p class="source">Arab Barometer Wave VIII (2023–24), Q867A and Q867B, ages 18–29. Weighted.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EPILOGUE: their journey (js/story.js) ========== -->
+  <section id="recap" class="slide stage" data-title="Their journey">
+    <div class="slide-inner wrap">
+      <p class="stage-label">Epilogue</p>
+      <h2>Their journey</h2>
+      <p class="lead-line">Six chapters, two lives. At each stop: what they told the survey, and how many people like them said the same.</p>
+      <div id="journey-recap"></div>
+      <aside class="make-own-card" aria-labelledby="make-own-h">
+        <div class="moc-art" aria-hidden="true"><svg viewBox="0 0 16 12" shape-rendering="crispEdges"><rect x="1" y="1" width="9" height="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1"/>
+          <rect x="3" y="3" width="5" height="1" fill="var(--accent)"/><rect x="3" y="5" width="5" height="1" fill="var(--accent-light)"/><rect x="3" y="7" width="3" height="1" fill="var(--accent-light)"/>
+          <rect x="11" y="4" width="2" height="2" fill="var(--accent)"/><rect x="10.5" y="6" width="3" height="4" fill="var(--accent)"/><rect x="13" y="4" width="2" height="2" fill="var(--ink-2)"/><rect x="12.5" y="6" width="3" height="4" fill="var(--ink-2)"/></svg></div>
+        <div><p class="moc-kicker">Your turn</p>
+          <h3 id="make-own-h">Make a story like this from your own data</h3>
+          <p>Have a class survey or any spreadsheet where each row is a person? Upload it, and the page picks two people at random and tells
+             their story, question by question, with pictures like these. It runs in your browser: your file is never uploaded.</p>
+          <a class="moc-btn" href="your-story.html">✎ Make your own story →</a></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ========== WHAT TO DO NOW? action planner (js/planner.js) ========== -->
+  <section id="act" class="slide stage stage-act" data-title="What to do now?">
+    <div class="slide-inner wrap">
+      <p class="stage-label">What to do now?</p>
+      <h2>How you can help</h2>
+      <p class="lead-line act-hook">Pick one. Each opens a few places to start.</p>
+      <div id="help"></div>
+    </div>
+  </section>
+
+  <!-- ========== CHAPTER 7: notes on the data, like the notes at the back of a book (js/story.js) ========== -->
+  <section id="notes" class="slide stage stage-notes" data-title="Chapter 7: Notes on the data">
+    <div class="slide-inner wrap">
+      <p class="stage-label">Chapter 7 · At the back of the book</p>
+      <h2>Notes on the data</h2>
+      <p class="lead-line notes-lede">Like the notes at the back of a book: where every number in this story came from, and what is not from the survey.</p>
+      <ol class="notes-list">
+        <li id="note-pair"><h3>How <span class="notes-pair-names">the two people</span> were chosen</h3>
+          <p>Each time the page opens, it draws one young woman and one young man (ages 18–29) from the same country, at random, from the survey’s
+             respondents. People count in proportion to their survey weight, so the draw is fair to each country’s population. Their answers are
+             real, and so are their ages; their names are invented; their portraits are illustrations (the clothing nods to each country’s traditional dress, not to
+             what they wear). Two people never stand for a whole country, which is why every chapter sets them beside everyone else.</p></li>
+        <li id="note-surveys"><h3>The surveys</h3>
+          <p>The chapters use Arab Barometer Wave VIII (2023–24; <span id="methods-total"></span> respondents in
+         seven countries: Iraq, Jordan, Kuwait, Lebanon, Mauritania, Morocco, Tunisia). One part uses Wave IX (fielded August 2025 to
+         May 2026; nine countries, adding Egypt and Syria, without Kuwait): the departures board in Chapter 5, where Wave IX has more data (every country was asked “without papers”). For each chapter we used the wave with
+         more data: Wave IX asked wasta and bribes only in Syria and left out the University statement (Q601_4), so those stay on Wave VIII.
+         Everything is weighted (WT); don’t know and refused are left out; groups under 50 respondents are not shown, and questions not asked
+         in a country say so, never zero.</p></li>
+        <li id="note-questions"><h3>The questions behind each chapter</h3>
+          <div id="notes-questions"></div></li>
+        <li id="note-not"><h3>What is not from the survey</h3>
+          <p>“Nearly 500 million people” in the opening is the World Bank’s 2024 population of the
+         Arab World (492.6 million; <a href="https://data.worldbank.org/country/1A" target="_blank" rel="noopener">World Bank</a>).
+         The people on the backs of the headline cards are real 18–29 respondents from each headline’s country, with invented names.
+         The opening headlines are real news headlines (below). Airport codes, times and the pixel-art
+         scenes are decoration. The map shows Arab League countries (Somalia left out), traced from Natural Earth.</p></li>
+        <li id="note-headlines"><h3>Headlines and photos in the opening</h3>
+          <ul id="headline-sources" class="headline-sources"></ul></li>
+        <li id="note-make"><h3>Make your own story</h3>
+          <p>Have your own survey or spreadsheet? <a href="your-story.html">Upload it and get a story like this one</a>: two people drawn at random
+             from your data, followed question by question. It all happens in your browser; your file is never uploaded anywhere.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot-inner">
+      <nav class="foot-arrows" id="foot-arrows" aria-label="Previous and next chapter"></nav>
+      <a class="cta about-open" href="your-story.html">✎ Make your own story</a>
+      <p class="team">By Yasmeen Galal.</p>
+    </div>
+  </footer>
+
+</main>
+
+
+
+
+
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+<script src="js/lib/d3.min.js"></script>
+<script src="js/data-embedded.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/indicators.js"></script>
+<script src="js/store.js"></script>
+<script src="js/pixelart.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/portrait.js"></script>
+<script src="js/pairnote.js"></script>
+<script src="js/caststrip.js"></script>
+<script src="js/crowd.js"></script>
+<script src="js/dumbbell.js"></script>
+<script src="js/petal.js"></script>
+<script src="js/guess.js"></script>
+<script src="js/heatgrid.js"></script>
+<script src="js/coinjars.js"></script>
+<script src="js/jobnotice.js"></script>
+<script src="js/education.js"></script>
+<script src="js/whatworks.js"></script>
+<script src="js/departures.js"></script>
+<script src="js/builder.js"></script>
+<script src="js/future.js"></script>
+<script src="js/explore.js"></script>
+<script src="js/pixelmap-data.js"></script>
+<script src="js/pixelmap.js"></script>
+<script src="js/countryfile.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/journey.js"></script>
+<script src="js/house.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/souq.js"></script>
+<script src="js/polls.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/help.js"></script>
+<script src="js/modeswitch.js"></script>
+<script src="js/tour.js"></script>
+<script src="js/story.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

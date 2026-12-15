@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your own story</title>
+<meta name="description" content="Upload a survey or spreadsheet and get a story that follows two people drawn at random from it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/yourstory.css">
+</head>
+<body class="ys-body">
+<a class="ys-skip" href="#ys-main">Skip to the tool</a>
+<header class="ys-head wrap">
+  <a class="ys-back" href="index.html">← Back to the story</a>
+  <p class="eyebrow">Make your own story</p>
+  <h1>Your data, told as a story about two people</h1>
+  <p class="ys-lede">Upload a survey or any spreadsheet where <strong>each row is one person</strong> and <strong>each column is a question</strong>.
+     The page picks two people from it at random and follows them question by question, always next to everyone else, like the story you
+     just read. <strong>Your file never leaves your computer</strong>: everything happens in this browser tab.</p>
+</header>
+
+<main id="ys-main" class="wrap">
+  <!-- 1. the file -->
+  <section class="ys-step" id="ys-step-file" aria-labelledby="ys-h1">
+    <h2 id="ys-h1"><span class="ys-n">1</span> Choose a file</h2>
+    <div class="ys-drop" id="ys-drop">
+      <p><strong>Drop a .csv file here</strong>, or</p>
+      <label class="ys-btn ys-btn-main" for="ys-file">Choose a file</label>
+      <input type="file" id="ys-file" accept=".csv,.tsv,.txt,text/csv" class="sr-only">
+      <p class="ys-or">or <button type="button" class="ys-link" id="ys-example">try the example</button> (2,107 young people from the Arab Barometer, the data behind this story)</p>
+      <p class="ys-small">Comma- or tab-separated, with a header row. Excel or Google Sheets: File → Download / Save as → CSV. Up to 50,000 rows.</p>
+    </div>
+    <p class="ys-status" id="ys-file-status" aria-live="polite"></p>
+  </section>
+
+  <!-- 2. what is in it -->
+  <section class="ys-step" id="ys-step-setup" aria-labelledby="ys-h2" hidden>
+    <h2 id="ys-h2"><span class="ys-n">2</span> Tell it about your columns</h2>
+    <p class="ys-small">We guessed these from your file. Change anything that looks wrong.</p>
+    <div class="ys-grid">
+      <label class="ys-field"><span>Story title</span><input type="text" id="ys-title" maxlength="80"></label>
+      <label class="ys-field"><span>Group people by <em>(optional: a country, class, team…)</em></span><select id="ys-group"></select></label>
+      <label class="ys-field"><span>Weight column <em>(optional, for weighted surveys)</em></span><select id="ys-weight"></select></label>
+      <label class="ys-field"><span>Gender column <em>(optional: used for “she / he”)</em></span><select id="ys-gender"></select></label>
+    </div>
+    <fieldset class="ys-qs">
+      <legend>Questions to follow them through <em>(each becomes a chapter; up to 12)</em></legend>
+      <div id="ys-questions"></div>
+      <p class="ys-small" id="ys-skipped"></p>
+    </fieldset>
+    <label class="ys-check"><input type="checkbox" id="ys-same" checked> Pick both people from the same group</label>
+    <button type="button" class="ys-btn ys-btn-main" id="ys-make">Make my story →</button>
+    <p class="ys-status" id="ys-setup-status" aria-live="polite"></p>
+  </section>
+
+  <!-- 3. the story -->
+  <section class="ys-step ys-story" id="ys-step-story" aria-labelledby="ys-h3" hidden>
+    <div class="ys-story-head">
+      <p class="eyebrow" id="ys-h3">Your story</p>
+      <h2 id="ys-story-title"></h2>
+      <div id="ys-cast"></div>
+      <div class="ys-actions">
+        <button type="button" class="ys-btn ys-btn-main" id="ys-redraw">⟳ Draw two other people</button>
+        <button type="button" class="ys-btn" id="ys-edit">Change the settings</button>
+        <button type="button" class="ys-btn" id="ys-print">Print or save as PDF</button>
+      </div>
+    </div>
+    <nav class="ys-toc" id="ys-toc" aria-label="Chapters"></nav>
+    <div id="ys-chapter" aria-live="polite"></div>
+    <div class="ys-turn" id="ys-turn"></div>
+  </section>
+</main>
+
+<footer class="site-foot"><div class="wrap site-foot-inner">
+  <p class="team">Made with the same method as <a href="index.html">the story</a>: weighted shares, missing answers left out, never shown as zero.
+     Names are invented; portraits are illustrations.</p>
+</div></footer>
+
+<script src="js/lib/d3.min.js"></script>
+<script src="js/example-survey.js"></script>
+<script src="js/yourstory.js"></script>
+<script src="js/modeswitch.js"></script>
+<script>modeSwitch("make");
+document.querySelectorAll('a[href="index.html"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); goRead(a); }));</script>
+</body>
+</html>
